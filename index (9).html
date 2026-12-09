@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fun4Learning</title>
+<meta name="claude:search" content="Game kuis dan roleplay untuk melatih pengetahuan produk handphone. Peserta bisa main sendiri di HP, atau trainer memimpin lewat share screen dengan papan skor tim dan layar pemenang. Materi bisa diganti lewat editor. Tampilan ceria penuh warna dengan maskot, mirip Duolingo atau Kahoot.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#231942;--pu:#5B2EFF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFF3D6;color:var(--ink);font:700 16px Nunito,system-ui,sans-serif}
+h1,h2,h3,.btn{font-family:Fredoka,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:56px;padding:0 24px;border-radius:20px;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:19px;background:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--pu);outline-offset:3px}
+.solo{max-width:480px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:34px 24px 34px 24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-weight:800;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fff}
+.tag{display:inline-flex;align-items:center;align-self:flex-start;height:32px;padding:0 12px;border-radius:16px;font-size:14px;font-weight:800;border:2px solid var(--ink);background:#FFD43B}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border-radius:22px;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:17px;text-align:left;background:#fff}
+.let{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);font-family:Fredoka,sans-serif;flex:none}
+.mode{min-height:130px;padding:16px;border-radius:34px 22px 36px 24px;border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.mode h3{font-size:21px}.mode span{font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.bar{flex:1;height:22px;border-radius:11px;background:#fff;border:2.5px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;background:#FF8FA3;border-right:2.5px solid var(--ink)}
+.pres{display:flex;gap:24px;padding:28px;max-width:1400px;margin:0 auto}
+.pm{flex:1;display:flex;flex-direction:column;gap:18px;min-width:0}
+.big{padding:32px 40px;gap:18px}
+.big h1{font-size:clamp(28px,4.2vw,52px)}.big p.cl{font-size:clamp(20px,2.4vw,30px);color:#4A3F73}
+.lock{border:3px dashed #8B6BFF;border-radius:24px;padding:16px 20px;font-size:20px;color:#4A3F73}
+.sb{width:320px;flex:none;align-self:flex-start}
+.row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:22px;border:2.5px solid var(--ink);font-size:18px}
+.row .nm{flex:1;min-width:0;overflow-wrap:anywhere}.sc{font:600 24px Fredoka,sans-serif}
+.dot{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);font-family:Fredoka,sans-serif;flex:none}
+.plus{min-width:44px;height:44px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;font-family:Fredoka,sans-serif;font-size:18px;box-shadow:0 3px 0 var(--ink)}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+textarea{width:100%;min-height:150px;border-radius:20px;border:2.5px solid var(--ink);padding:12px;font:600 14px/1.5 Nunito,sans-serif;color:var(--ink);background:#fff}
+.lab{font-size:14px;color:#4A3F73}
+.win{background:var(--pu);min-height:100vh;position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.win>*:not(.cf){position:relative;z-index:1}
+.cf{position:absolute;top:-20px;width:14px;height:8px;border-radius:2px;animation:fall 4s linear infinite}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:20px}
+.pw{display:flex;flex-direction:column;align-items:center;animation:rise .8s both}
+.pd{width:clamp(96px,24vw,240px);border:2.5px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;display:flex;flex-direction:column;align-items:center;padding:12px 6px;gap:4px;text-align:center}
+.pd h2{font-size:clamp(34px,6vw,64px)}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(540deg)}}
+@keyframes rise{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:900px){.pres{flex-direction:column;padding:16px}.sb{width:100%}.big{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const sp=s=>(s||'').split(';').map(x=>x.trim()).filter(Boolean);
+const rows=t=>t.split('\n').map(l=>l.split(/\t|\|/).map(x=>x.trim()));
+const parseC=t=>rows(t).filter(a=>a.length>=3&&a[0]).map(a=>({f:a[0],c:sp(a[1]),d:sp(a[2]),p:sp(a[3])}));
+const parseS=t=>rows(t).filter(a=>a.length>=3&&a[0]).map(a=>({n:a[0],s:a[1],r:sp(a[2])}));
+const serC=l=>l.map(c=>[c.f,c.c.join(' ; '),c.d.join(' ; '),c.p.join(' ; ')].join(' | ')).join('\n');
+const serS=l=>l.map(s=>[s.n,s.s,s.r.join(' ; ')].join(' | ')).join('\n');
+const DC=`Periscope Telephoto | Memotret objek jauh tanpa kehilangan detail. ; Cahaya dibelokkan di dalam bodi HP. ; Zoom optik hingga 10x. | Night Mode ; Macro Lens ; Ultra-Wide | Lensa panjang muat di bodi tipis ; Zoom optik tetap tajam ; Cocok untuk konser dan wisuda
+Fast Charging 100W | Baterai kosong jadi separuh penuh dalam hitungan menit. ; Memakai charger khusus yang ada di dalam dus. ; Cocok untuk yang selalu buru-buru. | Wireless Charging ; Reverse Charging ; Battery Saver | Isi daya cepat hemat waktu ; Charger asli sudah disertakan ; Dilengkapi proteksi suhu
+Night Mode | Foto tetap terang saat cahaya redup. ; Beberapa jepretan digabung jadi satu foto. ; Cocok untuk makan malam dan jalanan malam. | HDR Mode ; Portrait Mode ; Pro Mode | Foto terang tanpa flash ; Tahan tangan diam beberapa detik ; Cocok di restoran dan konser
+Layar 120Hz | Gulir layar terasa mulus, animasi tidak patah-patah. ; Layar menyegarkan gambar 120 kali per detik. ; Terasa saat main game dan scroll media sosial. | Layar AMOLED ; Always-On Display ; Dark Mode | Scroll lebih halus ; Game terasa lebih responsif ; Bisa turun otomatis untuk hemat baterai
+NFC Pay | Bayar cukup dengan menempelkan HP ke mesin kasir. ; Tidak perlu membuka aplikasi atau memasukkan kartu. ; Bisa juga untuk akses gedung dan transportasi. | Bluetooth LE ; Infrared ; Wi-Fi Direct | Bayar tanpa kartu fisik ; Cepat di kasir ; Tetap butuh kunci layar
+Tahan Air IP68 | HP tetap aman saat terciprat atau kehujanan. ; Tahan debu dan air hingga kedalaman tertentu. ; Cocok untuk yang aktif di luar ruangan. | Gorilla Glass ; Shockproof ; Anti-Fingerprint | Tenang saat hujan ; Tahan debu pantai ; Bukan untuk air laut yang lama`;
+const DS=`Bu Rina | Ingin HP untuk memotret anaknya yang aktif bergerak. Jelaskan fitur kameranya. | Sebut manfaat, bukan istilah teknis ; Beri contoh situasi nyata ; Tanyakan kebutuhan pelanggan
+Pak Dodi | Sering bekerja di lapangan dan khawatir HP rusak kena hujan atau debu. | Jelaskan tahan air dan debu dengan bahasa sederhana ; Sebutkan batasannya dengan jujur ; Tawarkan aksesori pelindung
+Kak Sinta | Sering main game dan kesal kalau HP lag atau baterai cepat habis. | Hubungkan layar halus dengan pengalaman game ; Sebut fitur isi daya cepat ; Tanyakan game yang dimainkan`;
+const K='pka-v1';
+let D;
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.cards||!D.cards.length||!D.scen)D={cards:parseC(DC),scen:parseS(DS)};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const UC=['#38BDF8','#FFD43B','#2EE6A6','#FF8FA3','#C4B5FF'],UL=['#BFE9FB','#FFF1A8','#C8F7E6','#FFC2CE','#DCD3FF'],UN=['Biru','Kuning','Mint','Pink','Ungu'];
+const mas=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 -14 100 114" aria-hidden="true"><path d="M50 8V-4" stroke="#231942" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="-6" r="7" fill="#FFD43B" stroke="#231942" stroke-width="3"/><path d="M50 8c26 0 42 18 42 44 0 22-16 40-42 40S8 74 8 52C8 26 24 8 50 8z" fill="${c}" stroke="#231942" stroke-width="4"/><circle cx="35" cy="46" r="11" fill="#fff"/><circle cx="65" cy="46" r="11" fill="#fff"/><circle cx="37" cy="48" r="5" fill="#231942"/><circle cx="67" cy="48" r="5" fill="#231942"/><path d="M38 68q12 11 24 0" stroke="#231942" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const HT='<svg width="24" height="24" viewBox="0 0 24 24" aria-label="nyawa"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z" fill="#FF5D73" stroke="#231942" stroke-width="2"/></svg>';
+const CK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#231942" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+let V={v:'home'},Q,F,R,G,U=[],SU={n:25,t:5,names:''},TS=0,TI,TCB;
+function updTm(){const e=$('#tm');if(e)e.textContent=TS>0?'Waktu '+Math.floor(TS/60)+':'+String(TS%60).padStart(2,'0'):'Waktu habis!'}
+function runT(sec,cb){clearInterval(TI);TS=sec;TCB=cb;TI=setInterval(()=>{if(TS>0){TS--;updTm();if(TS==0){clearInterval(TI);if(TCB)TCB()}}},1000)}
+function go(v,x){clearInterval(TI);V=Object.assign({v},x||{});scrollTo(0,0);render()}
+function render(){$('#app').innerHTML=({home,solo,quiz,flash,role,end,setup,tmenu,tgame,win,edit})[V.v]();updTm()}
+const back=(a)=>`<button class="chip" data-a="${a}" aria-label="Kembali">←</button>`;
+function home(){return `<div class="solo"><div style="display:flex;align-items:flex-end;gap:10px">${mas('#8B6BFF',96)}<div class="card" style="padding:12px 16px;border-radius:24px 24px 24px 6px;margin-bottom:14px;box-shadow:none">Halo, Trainer! Mau main apa hari ini?</div></div>
+<div><h1 style="font-size:44px">Fun<span style="color:var(--pu)">4</span>Learning</h1><p class="lab" style="margin-top:6px">Game training product knowledge</p></div>
+<button class="mode" data-a="solo" style="background:#38BDF8"><h3>Main Sendiri</h3><span>Peserta main di HP masing-masing</span></button>
+<button class="mode" data-a="setup" style="background:#FFD43B"><h3>Mode Trainer</h3><span>Share screen, peserta menjawab lisan, skor per tim</span></button>
+<button class="mode" data-a="edit" style="background:#fff;min-height:100px"><h3>Editor Materi</h3><span>${D.cards.length} kartu fitur · ${D.scen.length} skenario roleplay</span></button></div>`}
+function solo(){return `<div class="solo">${back('home')}<h1 style="font-size:30px">Pilih permainan</h1><div class="g2">
+<button class="mode" data-a="pq" style="background:#38BDF8;transform:rotate(-2deg)"><h3>Tebak Fitur</h3><span>Tebak dari petunjuk</span></button>
+<button class="mode" data-a="pf" style="background:#FFD43B;transform:rotate(2deg)"><h3>Flashcard</h3><span>Balik dan hafalkan</span></button>
+<button class="mode" data-a="pr" style="background:#2EE6A6;transform:rotate(2deg)"><h3>Roleplay</h3><span>Jelaskan ke pelanggan</span></button>
+<button class="mode" data-a="pk" style="background:#FF8FA3;transform:rotate(-2deg)"><h3>Kuis Kilat</h3><span>60 detik, adu cepat</span></button></div></div>`}
+function startQ(t){const l=sh(D.cards);Q={l:t?l.concat(sh(D.cards)):l,i:0,s:0,h:3,ok:0,sel:-1,t};Q.o=mkO();clearInterval(TI);V={v:'quiz'};scrollTo(0,0);if(t)runT(60,endQ);render()}
+const mkO=()=>{const c=Q.l[Q.i];return sh([c.f].concat(sh(c.d).slice(0,3)))};
+function endQ(){go('end',{t:Q.h<=0&&!Q.t?'Nyawa habis!':'Selesai!',l:`Skor ${Q.s} XP · benar ${Q.ok} soal`})}
+function quiz(){const c=Q.l[Q.i],a=Q.sel>=0,okk=a&&Q.o[Q.sel]===c.f;
+return `<div class="solo"><div style="display:flex;align-items:center;gap:12px">${back('solo')}<div class="bar"><i style="width:${Q.t?0:Q.i/Q.l.length*100}%"></i></div>${Q.t?'<span class="chip" id="tm"></span>':'<span style="display:flex">'+HT.repeat(Q.h)+'</span>'}</div>
+<div class="card" style="transform:rotate(-1deg)"><span class="tag">Petunjuk · soal ${Q.i+1}</span><h2 style="font-size:25px;line-height:1.25">${esc(c.c[0]||'Fitur apa ini?')}</h2></div>
+${Q.o.map((x,i)=>`<button class="opt" data-a="pick" data-i="${i}" style="background:${a?(x===c.f?'#2EE6A6':i===Q.sel?'#FFC2CE':'#fff'):['#BFE9FB','#FFF1A8','#C8F7E6','#FFC2CE'][i]};opacity:${a&&x!==c.f&&i!==Q.sel?0.55:1}"><span class="let">${'ABCD'[i]}</span><span style="flex:1">${esc(x)}</span>${a&&x===c.f?CK:''}</button>`).join('')}
+${a?`<div style="display:flex;align-items:flex-end;gap:8px">${mas(okk?'#2EE6A6':'#FF8FA3',70)}<div class="card" style="flex:1;padding:12px 14px;gap:4px;box-shadow:none;border-radius:22px 22px 22px 6px"><b style="color:${okk?'#087F5B':'#B4232F'}">${okk?'Mantap! +10 XP':'Belum tepat. Jawabannya: '+esc(c.f)}</b><span style="font-size:14px">${esc(c.p[0]||'')}</span></div></div><button class="btn" data-a="qn" style="background:var(--pu);color:#fff">Lanjut</button>`:''}</div>`}
+function startF(){F={l:sh(D.cards),i:0,f:false,ok:0};go('flash')}
+function flash(){const c=F.l[F.i];return `<div class="solo"><div style="display:flex;align-items:center;gap:12px">${back('solo')}<div class="bar"><i style="width:${F.i/F.l.length*100}%"></i></div><span class="chip">${F.i+1}/${F.l.length}</span></div>
+<button class="card" data-a="flip" style="min-height:300px;justify-content:center;align-items:center;text-align:center;background:${F.f?'#C8F7E6':'#FFF1A8'};font:inherit">${F.f?`<span class="tag">Poin penjelasan</span>${c.p.map((x,i)=>`<p style="font-size:19px">${i+1}. ${esc(x)}</p>`).join('')}`:`<span class="tag" style="background:#fff">Fitur</span><h1 style="font-size:36px">${esc(c.f)}</h1><p class="lab">Ketuk kartu untuk membalik</p>`}</button>
+${F.f?`<div class="acts"><button class="btn" data-a="fk" data-i="0" style="flex:1;background:#FFC2CE">Belum hafal</button><button class="btn" data-a="fk" data-i="1" style="flex:1;background:#2EE6A6">Hafal</button></div>`:''}</div>`}
+function startR(){R={l:sh(D.scen),i:0,ch:[],tot:0,max:0};go('role')}
+function role(){const s=R.l[R.i];return `<div class="solo">${back('solo')}<div style="display:flex;align-items:center;gap:12px">${mas('#FF8FA3',76)}<div><h2 style="font-size:24px">${esc(s.n)}</h2><span class="tag" style="background:#fff;margin-top:6px">Pelanggan</span></div></div>
+<div class="card" style="background:#2EE6A6"><span class="tag" style="background:#fff">Misi</span><h3 style="font-size:20px;line-height:1.3">${esc(s.s)}</h3></div>
+<p class="lab">Ucapkan penjelasanmu keras-keras, lalu centang yang sudah kamu sebut:</p>
+${s.r.map((x,i)=>`<button class="opt" data-a="chk" data-i="${i}" style="background:${R.ch[i]?'#C8F7E6':'#fff'}"><span class="let" style="background:${R.ch[i]?'#2EE6A6':'#fff'}">${R.ch[i]?'✓':''}</span><span style="flex:1">${esc(x)}</span></button>`).join('')}
+<button class="btn" data-a="rn" style="background:var(--pu);color:#fff">${R.i>=R.l.length-1?'Selesai':'Skenario berikutnya'}</button></div>`}
+function end(){return `<div class="solo" style="align-items:center;text-align:center">${mas('#2EE6A6',150)}<h1 style="font-size:40px">${esc(V.t)}</h1><div class="card" style="background:#FFD43B;width:100%"><h2 style="font-size:24px">${esc(V.l)}</h2></div><button class="btn" data-a="solo" style="width:100%;background:var(--pu);color:#fff">Main lagi</button><button class="btn" data-a="home" style="width:100%">Beranda</button></div>`}
+function setup(){const n=SU.n,t=n>5;return `<div class="solo">${back('home')}<h1 style="font-size:30px">Atur Sesi Baru</h1><div class="card">
+<p class="lab">Berapa jumlah peserta? (maksimal 25)</p><div style="display:flex;align-items:center;gap:14px"><button class="plus" data-a="n" data-i="-1" aria-label="Kurangi">−</button><h2 style="font-size:46px;min-width:70px;text-align:center">${n}</h2><button class="plus" data-a="n" data-i="1" aria-label="Tambah">+</button></div>
+${t?`<p class="lab">Dibagi jadi berapa tim?</p><div class="acts">${[2,3,4,5].map(x=>`<button class="btn" data-a="t" data-i="${x}" style="min-height:48px;padding:0 18px;background:${SU.t===x?'#2EE6A6':'#fff'}">${x} tim</button>`).join('')}</div><p>${n} peserta jadi ${SU.t} tim, sekitar ${Math.ceil(n/SU.t)} orang per tim.</p>`:`<p>Kelas kecil: skor dihitung per orang.</p>`}
+<p class="lab">Nama ${t?'tim':'peserta'} (opsional, satu per baris)</p><textarea id="nm" style="min-height:90px">${esc(SU.names)}</textarea></div>
+<button class="btn" data-a="ts" style="background:var(--pu);color:#fff">Mulai</button></div>`}
+function tmenu(){return `<div class="solo">${back('setup')}<h1 style="font-size:30px">Pilih permainan</h1>
+<button class="mode" data-a="tg" data-i="0" style="background:#38BDF8"><h3>Tebak Fitur</h3><span>Buka petunjuk satu per satu</span></button>
+<button class="mode" data-a="tg" data-i="1" style="background:#2EE6A6"><h3>Roleplay</h3><span>Peserta menjelaskan ke pelanggan, kamu menilai</span></button>
+<button class="btn" data-a="win" style="background:#FFD43B">Lihat pemenang sekarang</button></div>`}
+function sb(){return `<div class="card sb"><h2 style="font-size:24px">Skor ${SU.n>5?'Tim':'Peserta'}</h2>${U.map((u,i)=>`<div class="row" style="background:${UL[u.c]}"><span class="dot" style="background:${UC[u.c]}">${i+1}</span><span class="nm">${esc(u.n)}</span><b class="sc">${u.s}</b><button class="plus" data-a="pt" data-i="${i}" data-d="1" aria-label="Tambah poin ${esc(u.n)}">+1</button><button class="plus" data-a="pt" data-i="${i}" data-d="-1" aria-label="Kurangi poin ${esc(u.n)}">−</button></div>`).join('')}</div>`}
+function startG(k){const it=k?sh(D.scen).map(s=>({t:'Roleplay',q:[s.n+': '+s.s],a:'Yang perlu disebut peserta',p:s.r})):sh(D.cards).map(c=>({t:'Tebak Fitur',q:c.c.length?c.c:['Fitur apa ini?'],a:c.f,p:c.p}));G={it,i:0,k:1,rev:false};V={v:'tgame'};scrollTo(0,0);runT(30,null);render()}
+function tgame(){const q=G.it[G.i],last=G.i>=G.it.length-1,ro=q.t==='Roleplay';
+return `<div class="pres"><div class="pm"><div class="acts" style="align-items:center"><span class="chip" style="background:var(--pu);color:#fff">Ronde ${G.i+1} dari ${G.it.length} · ${q.t}</span><span class="chip" id="tm" style="background:#FFD43B;margin-left:auto"></span></div>
+<div class="card big" style="${G.rev?'background:#C8F7E6':''}">${G.rev?`<span class="tag" style="background:#fff">Jawaban</span><h1>${esc(q.a)}</h1>${q.p.map((x,i)=>`<p class="cl" style="display:flex;gap:14px;align-items:center"><span class="dot" style="background:${UC[i%5]}">${i+1}</span>${esc(x)}</p>`).join('')}`:`<span class="tag">${ro?'Misi':'Petunjuk '+G.k+' dari '+q.q.length}</span>${q.q.slice(0,G.k).map((x,j)=>j?`<p class="cl">${esc(x)}</p>`:`<h1>${esc(x)}</h1>`).join('')}${G.k<q.q.length?'<div class="lock">Petunjuk berikutnya masih terkunci</div>':''}`}</div>
+<div class="acts">${G.rev?`<button class="btn" data-a="gn" style="background:var(--pu);color:#fff">${last?'Lihat pemenang':'Soal berikutnya'}</button>`:`${G.k<q.q.length?'<button class="btn" data-a="gk" style="background:#FFD43B">Petunjuk berikutnya →</button>':''}<button class="btn" data-a="gr" style="background:#2EE6A6">Buka jawaban</button><button class="btn" data-a="gn">Lewati</button>`}<button class="btn" data-a="win" style="margin-left:auto">Selesai</button></div></div>${sb()}</div>`}
+function win(){const s=U.map((u,i)=>Object.assign({},u,{i})).sort((a,b)=>b.s-a.s),top=s[0],tie=s.filter(u=>u.s===top.s),order=[s[1],s[0],s[2]].filter(Boolean),hh={0:180,1:250,2:130},rk={0:2,1:1,2:3};
+const cf=Array.from({length:40},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;background:${['#FFD43B','#2EE6A6','#FF8FA3','#38BDF8','#fff'][i%5]};animation-duration:${3+i%4}s;animation-delay:${(i%7)*.5}s"></i>`).join('');
+const title=top.s===0?'Belum ada skor':tie.length>1?'Seri! '+tie.map(u=>u.n).join(' & '):top.n+'!';
+return `<div class="win">${cf}<p style="font-size:22px;color:#fff">Pemenang sesi hari ini...</p><h1 style="font-size:clamp(34px,8vw,80px);color:#FFD43B;text-shadow:0 5px 0 var(--ink);text-align:center">${esc(title)}</h1>
+<div class="podium">${order.map(u=>{const p=s.indexOf(u);return `<div class="pw" style="animation-delay:${(3-rk[order.indexOf(u)])*.4}s">${p===0?'<svg width="70" height="48" viewBox="0 0 70 48" aria-hidden="true" style="margin-bottom:-6px"><path d="M6 42L2 12l18 14L35 4l15 22L68 12l-4 30z" fill="#FFD43B" stroke="#231942" stroke-width="3" stroke-linejoin="round"/></svg>':''}${mas(UC[u.c],p===0?120:90)}<div class="pd" style="height:${hh[order.indexOf(u)]}px;background:${UL[u.c]}"><h2>${p+1}</h2><p>${esc(u.n)} · ${u.s} poin</p></div></div>`}).join('')}</div>
+${s.length>3?`<div class="card" style="transform:rotate(2deg);width:min(320px,100%)"><h3>Peringkat lainnya</h3>${s.slice(3).map((u,i)=>`<p>${i+4} · ${esc(u.n)} · ${u.s} poin</p>`).join('')}</div>`:''}
+<div class="acts" style="justify-content:center"><button class="btn" data-a="tm" style="background:#FFD43B">Lanjut ronde lain</button><button class="btn" data-a="setup">Sesi baru</button><button class="btn" data-a="home">Beranda</button></div></div>`}
+function edit(){return `<div class="solo" style="max-width:760px">${back('home')}<h1 style="font-size:30px">Editor Materi</h1>
+<div class="card"><p class="lab">Kartu fitur, satu per baris: Fitur | petunjuk 1 ; petunjuk 2 ; petunjuk 3 | pengecoh 1 ; pengecoh 2 ; pengecoh 3 | poin penjelasan 1 ; poin 2. Bisa juga ditempel langsung dari Google Sheets atau Excel (kolom dipisah tab).</p><textarea id="ec" style="min-height:260px">${esc(serC(D.cards))}</textarea></div>
+<div class="card"><p class="lab">Skenario roleplay, satu per baris: Nama pelanggan | situasi | rubrik 1 ; rubrik 2 ; rubrik 3</p><textarea id="es">${esc(serS(D.scen))}</textarea></div>
+${V.msg?`<p role="status" style="color:#087F5B">${esc(V.msg)}</p>`:''}<div class="acts"><button class="btn" data-a="sv" style="background:#2EE6A6">Simpan</button><button class="btn" data-a="rs">Kembalikan contoh</button></div>
+<p class="lab">Materi tersimpan di browser ini saja. Untuk memakainya di perangkat lain, salin teks di atas ke perangkat itu.</p></div>`}
+function act(a,i,d){const nm=$('#nm');if(nm)SU.names=nm.value;
+const A={home:()=>go('home'),solo:()=>go('solo'),edit:()=>go('edit'),setup:()=>go('setup'),tmenu:()=>go('tmenu'),
+pq:()=>startQ(0),pk:()=>startQ(1),pf:startF,pr:startR,
+pick:()=>{if(Q.sel>=0)return;Q.sel=i;if(Q.o[i]===Q.l[Q.i].f){Q.s+=10;Q.ok++}else if(!Q.t)Q.h--;render()},
+qn:()=>{Q.i++;if((Q.h<=0&&!Q.t)||Q.i>=Q.l.length)return endQ();Q.sel=-1;Q.o=mkO();render()},
+flip:()=>{F.f=!F.f;render()},fk:()=>{F.ok+=i;F.i++;F.f=false;F.i>=F.l.length?go('end',{t:'Selesai!',l:`Hafal ${F.ok} dari ${F.l.length} kartu`}):render()},
+chk:()=>{R.ch[i]=!R.ch[i];render()},rn:()=>{R.tot+=R.ch.filter(Boolean).length;R.max+=R.l[R.i].r.length;R.ch=[];R.i++;R.i>=R.l.length?go('end',{t:'Selesai!',l:`Rubrik terpenuhi ${R.tot} dari ${R.max}`}):render()},
+n:()=>{SU.n=Math.min(25,Math.max(1,SU.n+i));SU.t=Math.min(5,Math.max(2,Math.ceil(SU.n/5)));render()},t:()=>{SU.t=i;render()},
+ts:()=>{const k=SU.n>5?SU.t:SU.n,nl=SU.names.split('\n').map(x=>x.trim()).filter(Boolean);U=Array.from({length:k},(_,j)=>({n:nl[j]||(SU.n>5?'Tim '+UN[j]:'Peserta '+(j+1)),s:0,c:j%5}));go('tmenu')},
+tg:()=>startG(i),gk:()=>{G.k++;render()},gr:()=>{G.rev=true;render()},
+gn:()=>{G.i++;if(G.i>=G.it.length)return go('win');G.k=1;G.rev=false;runT(30,null);render()},
+pt:()=>{U[i].s=Math.max(0,U[i].s+d);render()},win:()=>go('win'),tm:()=>go('tmenu'),
+sv:()=>{const c=parseC($('#ec').value),s=parseS($('#es').value);if(!c.length){V.msg='Minimal harus ada satu kartu dengan 3 kolom.';return render()}D={cards:c,scen:s};save();V.msg=`Tersimpan: ${c.length} kartu, ${s.length} skenario.`;render()},
+rs:()=>{D={cards:parseC(DC),scen:parseS(DS)};save();V.msg='Materi contoh dikembalikan.';render()}};
+if(A[a])A[a]()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,+b.dataset.i,+b.dataset.d)});
+render();
+</script>
+</body>
+</html>
